@@ -1,5 +1,10 @@
+// Copyright (c) 2026 Cass
 import UIKit
 
+/// Builds the path of a file in the documents directory.
+/// - Parameters:
+///   - fileName: The file name.
+/// - Returns: The full file path.
 func pathDocumentDirectory(fileName: String) -> String {
     let documentsPath = NSSearchPathForDirectoriesInDomains(.documentDirectory,
                                                             .userDomainMask, true)[0]
@@ -10,6 +15,9 @@ class BrokenCryptographyExerciseVC: UIViewController {
     var encryptionKey = "myencrytionkey"
     @IBOutlet weak var passwordTextField: UITextField!
     
+    /// Decrypts the stored password and shows it.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func showItemPressed() {
         
          UIAlertController.showAlertWith(title: "BrokenCryptography", message: "Try Harder!")
@@ -27,6 +35,9 @@ class BrokenCryptographyExerciseVC: UIViewController {
         UIAlertController.showAlertWith(title: "BrokenCryptography", message: decryptedPassword) */
     }
     
+    /// Encrypts and stores the sample password once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         let password = "b@nkP@ssword123"

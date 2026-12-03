@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import Foundation
 
 struct Asset {
@@ -11,6 +12,10 @@ struct Asset {
     let description: String?
     let exercises: [Exercise]
     
+    /// Creates an asset from its dictionary in Assets.plist.
+    /// - Parameters:
+    ///   - assetInfo: The asset dictionary with name, description and exercises.
+    /// - Returns: A new `Asset`.
     init(assetInfo: [String: Any]) {
         title = assetInfo[Key.name.rawValue] as? String
         description = assetInfo[Key.description.rawValue] as? String
@@ -26,6 +31,9 @@ struct Asset {
         self.exercises = exercises
     }
     
+    /// Reads every asset from Assets.plist in the app bundle.
+    /// - Parameters: None.
+    /// - Returns: All assets; stops the app if the file cannot be parsed.
     static func allAssets() -> [Asset] {
         let bundlePath = Bundle.main.bundlePath
         guard let allExercisesInfo = NSDictionary(contentsOfFile: bundlePath + "/" + assetsFileName) as? [String: Any]

@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright (c) 2026 Cass
 
 if [ "$1" = "user" ]; then
   if [ "$2" = "--ssl" ]; then

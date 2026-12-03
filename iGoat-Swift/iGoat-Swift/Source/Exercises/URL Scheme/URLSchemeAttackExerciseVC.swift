@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 import UIKit
 
@@ -5,6 +6,9 @@ class URLSchemeAttackExerciseVC: UIViewController {
     @IBOutlet weak var mobileNumberTxtField: UITextField!
     @IBOutlet weak var messageTxtField: UITextField!
 
+    /// Opens an `igoat://` URL carrying the entered phone number and message.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func sendMessageItemPressed() {
         let mobileNoText = mobileNumberTxtField.text ?? ""
         let messageText = messageTxtField.text ?? ""

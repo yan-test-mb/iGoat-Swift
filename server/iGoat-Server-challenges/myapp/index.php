@@ -1,3 +1,4 @@
+<?php /* Copyright (c) 2026 Cass */ ?>
 <!DOCTYPE html>
 <html>
 <head>

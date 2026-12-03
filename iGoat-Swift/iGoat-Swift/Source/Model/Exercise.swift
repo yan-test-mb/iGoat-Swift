@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import Foundation
 
 struct Exercise {
@@ -17,6 +18,10 @@ struct Exercise {
     let name: String?
     let solution: String?
     
+    /// Creates an exercise from its dictionary in Assets.plist.
+    /// - Parameters:
+    ///   - exerciseInfo: The exercise dictionary; must contain `initialViewController`.
+    /// - Returns: A new `Exercise`.
     init(exerciseInfo: [String: Any]) {
         name = exerciseInfo[Key.name.rawValue] as? String
         description = exerciseInfo[Key.description.rawValue] as? String
@@ -65,6 +70,10 @@ struct Exercise {
     }
 }
 
+/// Wraps HTML body content in a page that uses the iGoat stylesheet.
+/// - Parameters:
+///   - body: The HTML to place inside `<body>`.
+/// - Returns: The full HTML page.
 func htmlTemplate(with body:String) -> String {
     return
 """

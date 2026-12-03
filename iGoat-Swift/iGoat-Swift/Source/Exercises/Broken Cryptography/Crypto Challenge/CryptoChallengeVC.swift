@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import UIKit
 
 enum CryptoConstants {
@@ -12,6 +13,9 @@ enum CryptoConstants {
 }
 
 class CryptoChallengeVC: UIViewController {
+    /// Sends the checkout request to the crypto challenge server.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func buyItemPressed() {
         let postInfo = ["msg": "iPhone%7Cbuy%7C1000",
             "checksum": "014a347fa0f1cac1baaaf1618481b22a1efeedf88fd1f294b2d69f72a45e6caa"]
@@ -45,6 +49,10 @@ class CryptoChallengeVC: UIViewController {
 }
 
 extension CryptoChallengeVC {
+    /// Checks whether the server reported a successful purchase.
+    /// - Parameters:
+    ///   - responseString: The server response body.
+    /// - Returns: `true` if the purchase succeeded, otherwise `false`.
     func isSuccessfulResponseString(_ responseString: String?) -> Bool {
         if Int((responseString as NSString?)?.range(of: CryptoConstants.Message.failure).location ?? 0) != NSNotFound {
             return false
@@ -55,6 +63,11 @@ extension CryptoChallengeVC {
         }
     }
     
+    /// Shows the purchase result to the user.
+    /// - Parameters:
+    ///   - responseString: The server response body.
+    ///   - isSuccessful: Whether the purchase succeeded.
+    /// - Returns: Nothing.
     func showMessage(fromResponseString responseString: String, isSuccessful success: Bool) {
         var message = ""
         if success {
@@ -69,6 +82,10 @@ extension CryptoChallengeVC {
         UIAlertController.showAlertWith(title: "iGoat", message: message)
     }
     
+    /// Shows an alert for a failed request.
+    /// - Parameters:
+    ///   - error: The error that occurred, if any.
+    /// - Returns: Nothing.
     func failedWithError(error: Error) {
         let message = error.localizedDescription
         UIAlertController.showAlertWith(title: "iGoat", message: message)

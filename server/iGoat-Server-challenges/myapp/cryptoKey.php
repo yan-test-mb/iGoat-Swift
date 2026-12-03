@@ -1,8 +1,13 @@
+<?php /* Copyright (c) 2026 Cass */ ?>
 <?php
  require_once("SimpleRest.php");
  
  class cryptoKey extends SimpleRest{
  
+ /**
+  * Sends the exercise key as JSON or HTML, depending on the Accept header.
+  * @return void
+  */
  public function getKey(){
  
    $statusCode = 200;
@@ -22,11 +27,21 @@
   
    }
    
+  /**
+   * Encodes response data as JSON.
+   * @param array $responseData The data to encode.
+   * @return string The JSON text.
+   */
   public function encodeJson($responseData) {
 		$jsonResponse = json_encode($responseData);
 		return $jsonResponse;		
    }
   
+  /**
+   * Encodes response data as an HTML table.
+   * @param array $responseData The data to encode.
+   * @return string The HTML table.
+   */
   public function encodeHtml($responseData){
        $htmlResponse = "<table border='1'>";
 	 foreach($responseData as $key=>$value){

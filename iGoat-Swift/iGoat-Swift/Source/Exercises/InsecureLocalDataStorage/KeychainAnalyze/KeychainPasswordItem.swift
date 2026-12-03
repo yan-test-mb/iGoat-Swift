@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
     Copyright (C) 2016 Apple Inc. All Rights Reserved.
     See LICENSE.txt for this sample’s licensing information
@@ -28,6 +29,12 @@ struct KeychainPasswordItem {
 
     // MARK: Intialization
     
+    /// Creates a reference to a generic password keychain item.
+    /// - Parameters:
+    ///   - service: The keychain service name.
+    ///   - account: The account name.
+    ///   - accessGroup: The keychain access group, if any.
+    /// - Returns: A new item reference.
     init(service: String, account: String, accessGroup: String? = nil) {
         self.service = service
         self.account = account
@@ -36,6 +43,9 @@ struct KeychainPasswordItem {
     
     // MARK: Keychain access
     
+    /// Reads the password from the keychain.
+    /// - Parameters: None.
+    /// - Returns: The stored password; throws `KeychainError` if it is missing or unreadable.
     func readPassword() throws -> String  {
         /*
             Build a query to find the item that matches the service, account and
@@ -67,6 +77,10 @@ struct KeychainPasswordItem {
         return password
     }
     
+    /// Saves or replaces the password in the keychain.
+    /// - Parameters:
+    ///   - password: The password to store.
+    /// - Returns: Nothing; throws `KeychainError` on failure.
     func savePassword(_ password: String) throws {
         // Encode the password into an Data object.
         let encodedPassword = password.data(using: String.Encoding.utf8)!
@@ -101,6 +115,10 @@ struct KeychainPasswordItem {
         }
     }
     
+    /// Renames the keychain item’s account.
+    /// - Parameters:
+    ///   - newAccountName: The new account name.
+    /// - Returns: Nothing; throws `KeychainError` on failure.
     mutating func renameAccount(_ newAccountName: String) throws {
         // Try to update an existing item with the new account name.
         var attributesToUpdate = [String : AnyObject]()
@@ -115,6 +133,9 @@ struct KeychainPasswordItem {
         self.account = newAccountName
     }
     
+    /// Deletes the item from the keychain.
+    /// - Parameters: None.
+    /// - Returns: Nothing; throws `KeychainError` on failure.
     func deleteItem() throws {
         // Delete the existing item from the keychain.
         let query = KeychainPasswordItem.keychainQuery(withService: service, account: account, accessGroup: accessGroup)
@@ -124,6 +145,11 @@ struct KeychainPasswordItem {
         guard status == noErr || status == errSecItemNotFound else { throw KeychainError.unhandledError(status: status) }
     }
     
+    /// Finds every password item for a service.
+    /// - Parameters:
+    ///   - service: The keychain service name.
+    ///   - accessGroup: The keychain access group, if any.
+    /// - Returns: The items found; throws `KeychainError` on failure.
     static func passwordItems(forService service: String, accessGroup: String? = nil) throws -> [KeychainPasswordItem] {
         // Build a query for all items that match the service and access group.
         var query = KeychainPasswordItem.keychainQuery(withService: service, accessGroup: accessGroup)

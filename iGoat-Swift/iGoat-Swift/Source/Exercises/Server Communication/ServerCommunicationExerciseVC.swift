@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //
 //  ServerCommunicationExerciseVC.swift
 //  iGoat-Swift
@@ -16,6 +17,10 @@ class ServerCommunicationExerciseVC: UIViewController {
     
     let serverCommunicationUserUrl = "http://localhost:8080/igoat/user"
 
+    /// Sends the entered details to the server over plain HTTP.
+    /// - Parameters:
+    ///   - sender: The control that triggered the action.
+    /// - Returns: Nothing.
     @IBAction func submit(_ sender: Any) {
         
         let accountInfo = ["firstName":firstNameField.text,

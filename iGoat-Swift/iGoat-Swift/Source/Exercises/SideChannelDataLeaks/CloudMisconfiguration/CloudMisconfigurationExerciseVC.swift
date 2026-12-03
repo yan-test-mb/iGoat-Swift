@@ -1,6 +1,7 @@
+// Copyright (c) 2026 Cass
 import UIKit
 
-enum CMConstants {
+enum CloudMisconfigurationConstants {
     static let cardDigitRev = "1634"
     static let cardCVVRev = "926"
 }
@@ -10,11 +11,17 @@ class CloudMisconfigurationExerciseVC: UIViewController {
     @IBOutlet weak var cvvTxtField: UITextField!
     @IBOutlet weak var cardNoTxtField: UITextField!
 
+    /// Fetches the card image once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         fetchCardImage()
     }
 
+    /// Downloads the card image from the public cloud bucket and shows it.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func fetchCardImage() {
         let todoEndpoint = "http://s3.us-east-2.amazonaws.com/igoat774396510/catty.gif"
         guard let url = URL(string: todoEndpoint) else {
@@ -39,6 +46,9 @@ class CloudMisconfigurationExerciseVC: UIViewController {
         task.resume()
     }
 
+    /// Checks that card details were entered and shows the result.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func verifyItemPressed() {
         if cardNoTxtField.text?.isEmpty ?? true {
             UIAlertController.showAlertWith(title: "Error", message: "Enter card details")
@@ -51,7 +61,7 @@ class CloudMisconfigurationExerciseVC: UIViewController {
         
         let cardNo = String(describing: cardNoTxtField.text?.reversed())
         let cvvNo = String(describing: cvvTxtField.text?.reversed())
-        if cardNo == CMConstants.cardDigitRev, cvvNo == CMConstants.cardCVVRev {
+        if cardNo == CloudMisconfigurationConstants.cardDigitRev, cvvNo == CloudMisconfigurationConstants.cardCVVRev {
             UIAlertController.showAlertWith(title: "iGoat", message: "Verified!!")
             return
         }
@@ -60,6 +70,10 @@ class CloudMisconfigurationExerciseVC: UIViewController {
 }
 
 extension UIViewController {
+    /// Hides the keyboard.
+    /// - Parameters:
+    ///   - sender: The text field that returned.
+    /// - Returns: Nothing.
     @IBAction func textFieldReturn(sender: UITextField) {
         sender.resignFirstResponder()
     }

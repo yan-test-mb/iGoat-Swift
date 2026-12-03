@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 import UIKit
 import CoreData
@@ -32,6 +33,9 @@ class CoreDataHelper {
     
     // MARK: - Core Data Saving support
     
+    /// Saves the view context if it has changes; stops the app on failure.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func saveContext () {
         let context = persistentContainer.viewContext
         if context.hasChanges {
@@ -53,11 +57,17 @@ class CoreDataExerciseVC: UIViewController {
     
     let coreDataHelper = CoreDataHelper()
     
+    /// Stores the sample user details once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         storeDetails()
     }
     
+    /// Checks the entered credentials against the stored user and shows the result.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func verify() {
         let user = fetchUser()
         
@@ -73,6 +83,9 @@ class CoreDataExerciseVC: UIViewController {
             (user?.email == email && user?.password == password) ? "Success" : "Failed")
     }
     
+    /// Fetches the first stored user.
+    /// - Parameters: None.
+    /// - Returns: The user, or `nil` if none is stored.
     func fetchUser() -> User? {
         var user: User?
         let fetchRequest: NSFetchRequest<User> = User.fetchRequest()
@@ -86,6 +99,9 @@ class CoreDataExerciseVC: UIViewController {
         return user
     }
     
+    /// Stores the sample user in Core Data.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func storeDetails() {
         var user: User?
         user = fetchUser()

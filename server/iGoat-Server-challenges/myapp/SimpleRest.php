@@ -1,13 +1,25 @@
+<?php /* Copyright (c) 2026 Cass */ ?>
 <?php
  class SimpleRest{
   private $httpVersion = "HTTP/1.1";
   
+  /**
+   * Sends the HTTP status line and Content-Type header.
+   * @param string $contentType The Content-Type value.
+   * @param int $statusCode The HTTP status code.
+   * @return void
+   */
   public function setHttpHeaders($contentType, $statusCode){
     $statusMessage = $this -> getHttpStatusMessage($statusCode);
 	header($this->httpVersion." ".$statusCode." ".$statusMessage);
 	header("Content-Type:".$contentType);
   }
   
+  /**
+   * Looks up the reason phrase for an HTTP status code.
+   * @param int $statusCode The HTTP status code.
+   * @return string The reason phrase.
+   */
   public function getHttpStatusMessage($statusCode){
     $httpStatus = array(
 	        100 => 'Continue',  

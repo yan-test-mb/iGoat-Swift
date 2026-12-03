@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 import UIKit
 
@@ -13,11 +14,17 @@ class YapExerciseVC: UIViewController {
     
     @IBOutlet weak var usernameTextField: UITextField!
     @IBOutlet weak var passwordTextField: UITextField!
+    /// Stores the sample credentials once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         saveData()
     }
 
+    /// Saves the sample credentials to YapDatabase.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func saveData() {
         let database = YapDatabase(path: databasePath)
         let connection = database.newConnection()
@@ -27,6 +34,9 @@ class YapExerciseVC: UIViewController {
         }
     }
     
+    /// Checks the entered credentials and shows the result.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func verifyItemPressed() {
         let isVerified = verifyName(usernameTextField.text!, enteredPassword: passwordTextField.text!)
         let message = isVerified ? "Success!!" : "Failed"
@@ -42,6 +52,11 @@ class YapExerciseVC: UIViewController {
         return baseURL.appendingPathComponent(YapExerciseVC.YapDBName, isDirectory: false).path
     }
     
+    /// Checks the entered credentials against the stored ones.
+    /// - Parameters:
+    ///   - enteredUserName: The entered email address.
+    ///   - enteredPassword: The entered password.
+    /// - Returns: `true` if both match, otherwise `false`.
     func verifyName(_ enteredUserName:String, enteredPassword:String) -> Bool {
         
         let database = YapDatabase(path: databasePath)

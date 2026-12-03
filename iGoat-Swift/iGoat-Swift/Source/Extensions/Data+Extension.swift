@@ -1,6 +1,13 @@
+// Copyright (c) 2026 Cass
 import Foundation
 
 extension Data{
+    /// Encrypts or decrypts this data with AES-128 and PKCS7 padding.
+    /// - Parameters:
+    ///   - operation: `kCCEncrypt` or `kCCDecrypt`.
+    ///   - keyData: The AES key.
+    ///   - ivData: The initialization vector.
+    /// - Returns: The processed data (the unmodified output buffer if the operation fails).
     func aes(operation: Int = kCCEncrypt, keyData: Data,
                      ivData: Data = "abcdefghijklmnop".data(using:String.Encoding.utf8)!
                      ) -> Data {

@@ -1,3 +1,5 @@
+Copyright (c) 2026 Cass
+
 # build the docker image
 docker build -t php-docker-apache-example .
 

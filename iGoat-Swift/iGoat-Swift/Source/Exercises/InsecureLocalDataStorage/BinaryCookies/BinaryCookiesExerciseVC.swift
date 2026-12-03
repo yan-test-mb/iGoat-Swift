@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //
 //  BinaryCookiesExerciseVC.swift
 //  iGoat-Swift
@@ -7,7 +8,7 @@
 import UIKit
 
 fileprivate
-enum BCConstants {
+enum BinaryCookiesConstants {
     static let endPoint = "http://www.github.com/OWASP/iGoat"
     
     static let sessionTokenValue = "dfr3kjsdf5jkjk420544kjkll"
@@ -21,6 +22,10 @@ enum BCConstants {
 }
 
 extension Array where Element == HTTPCookie {
+    /// Removes every element equal to the given one.
+    /// - Parameters:
+    ///   - element: The element to remove.
+    /// - Returns: Nothing.
     mutating func delete(element: HTTPCookie) {
         self = self.filter() { $0 !== element }
     }
@@ -31,6 +36,9 @@ class BinaryCookiesExerciseVC: UIViewController {
     @IBOutlet weak var sessionTxtField: UITextField!
     @IBOutlet weak var csrfTxtField: UITextField!
     
+    /// Checks the entered cookie values and shows the result.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func verifyItemPressed() {
         let isVerified = verifyName(nameTxtField.text ?? "",
                    sessionToken: sessionTxtField.text ?? "",
@@ -46,25 +54,31 @@ class BinaryCookiesExerciseVC: UIViewController {
      2. csrf token: fkdjkjxerioxicoxci3434
      3. username: doe321
      */
+    /// Checks the entered cookie values against the stored ones.
+    /// - Parameters:
+    ///   - name: The entered username.
+    ///   - sessionToken: The entered session token.
+    ///   - csrfToken: The entered cross-site request forgery token.
+    /// - Returns: `true` if all values match, otherwise `false`.
     func verifyName(_ name: String?, sessionToken: String?, csrfToken: String?) -> Bool {
-        var cookieKeys = [BCConstants.userNameValue, BCConstants.csrfTokenKey, BCConstants.sessionTokenKey]
-        var cookieValues = [BCConstants.userNameValue, BCConstants.csrfTokenValue, BCConstants.sessionTokenValue]
-        let endPointURL = URL(string: BCConstants.endPoint)!
+        var cookieKeys = [BinaryCookiesConstants.userNameValue, BinaryCookiesConstants.csrfTokenKey, BinaryCookiesConstants.sessionTokenKey]
+        var cookieValues = [BinaryCookiesConstants.userNameValue, BinaryCookiesConstants.csrfTokenValue, BinaryCookiesConstants.sessionTokenValue]
+        let endPointURL = URL(string: BinaryCookiesConstants.endPoint)!
         var cookies = HTTPCookieStorage.shared.cookies(for: endPointURL) ?? []
         
         while cookies.count != 0 {
             var found = false
-            var cap_cookie: HTTPCookie?
+            var capturedCookie: HTTPCookie?
             for cookie in cookies {
                 if let _ = cookieKeys.index(of: cookie.name) {
                     found = true
-                    cap_cookie = cookie
+                    capturedCookie = cookie
                     break
                 }
             }
             if found == false { return false }
             
-            guard let cookie = cap_cookie else { continue }
+            guard let cookie = capturedCookie else { continue }
             guard let index = cookieKeys.index(of: cookie.name) else {
                 return false
             }
@@ -77,6 +91,11 @@ class BinaryCookiesExerciseVC: UIViewController {
         return true
     }
     
+    /// Creates a cookie for the iGoat domain.
+    /// - Parameters:
+    ///   - key: The cookie name.
+    ///   - value: The cookie value.
+    /// - Returns: The cookie, or `nil` if it could not be created.
     func captureCookie(withKey key: String, value: String) -> HTTPCookie? {
         let currentDate = Date()
         let calendar = Calendar.current
@@ -84,7 +103,7 @@ class BinaryCookiesExerciseVC: UIViewController {
         components.setValue(components.month, for: .month)
         let expireDate = calendar.date(byAdding: components, to: currentDate)
         let expireInterval = expireDate?.timeIntervalSince1970
-        let endPointURL = URL(string: BCConstants.endPoint)!
+        let endPointURL = URL(string: BinaryCookiesConstants.endPoint)!
         let usernameProperties = [
             HTTPCookiePropertyKey.domain: endPointURL.host!,
             HTTPCookiePropertyKey.path: endPointURL.path,
@@ -96,10 +115,13 @@ class BinaryCookiesExerciseVC: UIViewController {
         return httpCookie
     }
     
+    /// Stores the exercise cookies in the shared cookie storage.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func saveCookies() {
-        let basicInfos = [[BCConstants.userNameKey: BCConstants.userNameValue],
-                              [BCConstants.csrfTokenKey: BCConstants.csrfTokenValue],
-                              [BCConstants.sessionTokenKey: BCConstants.sessionTokenValue]]
+        let basicInfos = [[BinaryCookiesConstants.userNameKey: BinaryCookiesConstants.userNameValue],
+                              [BinaryCookiesConstants.csrfTokenKey: BinaryCookiesConstants.csrfTokenValue],
+                              [BinaryCookiesConstants.sessionTokenKey: BinaryCookiesConstants.sessionTokenValue]]
         var cookies = [HTTPCookie]()
         for info in basicInfos {
             let cookie = captureCookie(withKey: info.first!.key, value: info.first!.value)
@@ -107,7 +129,7 @@ class BinaryCookiesExerciseVC: UIViewController {
                 cookies.append(cookie)
             }
         }
-        let endPointURL = URL(string: BCConstants.endPoint)!
+        let endPointURL = URL(string: BinaryCookiesConstants.endPoint)!
         HTTPCookieStorage.shared.setCookies(cookies, for: endPointURL, mainDocumentURL: nil)
     }
 

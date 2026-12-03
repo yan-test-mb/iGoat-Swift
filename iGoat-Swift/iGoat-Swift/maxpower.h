@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //
 //  maxpower.h
 //  UnDebuggable
@@ -11,6 +12,9 @@
 
 #include <stdio.h>
 
+/// Builds the obfuscated string used by the UnDebuggable exercise.
+/// - Parameters: None.
+/// - Returns: A pointer to the decoded string.
 char *do_it(void);
 
 #endif /* maxpower_h */

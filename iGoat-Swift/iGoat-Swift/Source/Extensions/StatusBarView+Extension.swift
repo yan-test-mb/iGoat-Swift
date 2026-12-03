@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //
 //  UIApplication+Extension.swift
 //  iGoat-Swift

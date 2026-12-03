@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //
 //  WebkitCacheExerciseVC.swift
 //  iGoat-Swift
@@ -27,11 +28,17 @@ class WebkitCacheExerciseVC: UIViewController {
     let demoEndpoint = "http://localhost:8081/webkit.php"
 
     
+    /// Requests the exercise page once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         hitRequest()
     }
 
+    /// Loads the WebKit cache exercise page from the server.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func hitRequest() {
         guard let url = URL(string: demoEndpoint) else {
             print("Error: cannot create URL")
@@ -62,6 +69,9 @@ class WebkitCacheExerciseVC: UIViewController {
         task.resume()
     }
     
+    /// Checks the entered key and shows the result.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func verify() {
         let enteredStr = textField.text ?? ""
         if let passcode = decrypt(key: enteredStr) {
@@ -71,6 +81,10 @@ class WebkitCacheExerciseVC: UIViewController {
         UIAlertController.showAlertWith(title: "Fail", message: "Try Again!!")
     }
     
+    /// Decrypts the stored secret with a password-derived key.
+    /// - Parameters:
+    ///   - key: The password the key is derived from.
+    /// - Returns: The plaintext, or `nil` if decryption fails.
     func decrypt(key: String) -> String? {
         //textfield and salt
         let saltData = salt.data(using: .utf8)!
@@ -90,6 +104,13 @@ class WebkitCacheExerciseVC: UIViewController {
         return nil
     }
     
+    /// Derives a key with PBKDF2 and SHA-256.
+    /// - Parameters:
+    ///   - password: The password.
+    ///   - salt: The salt.
+    ///   - keyByteCount: The key length in bytes.
+    ///   - rounds: The number of iterations.
+    /// - Returns: The derived key, or `nil` if derivation fails.
     func pbkdf2(password: String, salt: Data, keyByteCount: Int, rounds: Int = 1000) -> Data? {
         let passwordData = password.data(using:String.Encoding.utf8)!
         var derivedKeyData1 = Data(repeating:0, count:keyByteCount)
@@ -115,6 +136,11 @@ class WebkitCacheExerciseVC: UIViewController {
     }
 
     // The iv is prefixed to the encrypted data
+    /// Decrypts AES-CBC data whose first block is the initialization vector.
+    /// - Parameters:
+    ///   - data: The initialization vector followed by the ciphertext.
+    ///   - keyData: The AES key.
+    /// - Returns: The plaintext data, or `nil` if decryption fails.
     func aesCBCDecrypt(data:Data, keyData:Data) -> Data? {
         let keyLength = keyData.count
         let validKeyLengths = [kCCKeySizeAES128, kCCKeySizeAES192, kCCKeySizeAES256]

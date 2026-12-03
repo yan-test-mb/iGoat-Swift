@@ -1,9 +1,13 @@
+// Copyright (c) 2026 Cass
 import UIKit
 import SQLite3
 
 class SQLInjectionExerciseVC: UIViewController {
     @IBOutlet weak var searchField: UITextField!
     
+    /// Runs the article search (deliberately vulnerable to SQL injection) and shows the results.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func search() {
         let dbPath = URL(fileURLWithPath: Bundle.main.resourcePath ?? "").appendingPathComponent("articles.sqlite").absoluteString
         var db: OpaquePointer?
