@@ -1,8 +1,12 @@
+// Copyright (c) 2026 Cass
 import UIKit
 
 class BruteForceRuntimeVC: UIViewController {
     @IBOutlet weak var pinTextField: UITextField!
     
+    /// Checks the entered PIN and shows the result.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func verifyItemPressed() {
         if pinTextField.text?.isEmpty ?? true {
             UIAlertController.showAlertWith(title: "iGoat", message: "Empty entry!!")
@@ -18,6 +22,10 @@ class BruteForceRuntimeVC: UIViewController {
         UIAlertController.showAlertWith(title: "Verification Failed.", message: "Try again with correct PIN")
     }
     
+    /// Checks a PIN by comparing its SHA-256 hash with the expected hash.
+    /// - Parameters:
+    ///   - pin: The PIN to check.
+    /// - Returns: `true` if the PIN is correct, otherwise `false`.
     func validatePin(_ pin: String) -> Bool {
         // 6765
         let reference = "0252B081BDA70B478F0131B310A93CB8D79086D785FB4AE392A8C5FFC3DDC5FE"
@@ -26,6 +34,10 @@ class BruteForceRuntimeVC: UIViewController {
         return reference == pinSHA256.uppercased()
     }
     
+    /// Hashes data with Common Crypto SHA-256.
+    /// - Parameters:
+    ///   - data: The data to hash.
+    /// - Returns: The 32-byte digest.
     func ccSha256(data: Data) -> Data {
         var digest = Data(count: Int(CC_SHA256_DIGEST_LENGTH))
         

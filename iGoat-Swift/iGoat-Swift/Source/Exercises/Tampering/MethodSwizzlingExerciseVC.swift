@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //
 //  MethodSwizzlingExerciseVC.swift
 //  iGoat-Swift
@@ -25,6 +26,9 @@ class MethodSwizzlingExerciseVC: UIViewController {
         }
     }
     
+    /// Resets the file manager swizzling once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         textLabel.sizeToFit()
@@ -35,6 +39,10 @@ class MethodSwizzlingExerciseVC: UIViewController {
         swizzleFileManager(false)
     }
     
+    /// Checks whether the device looks jailbroken and shows the result.
+    /// - Parameters:
+    ///   - sender: The control that triggered the action.
+    /// - Returns: Nothing.
     @IBAction func verifyStatus(_ sender: Any) {
 
         if FileManager.default.fileExists(atPath: jailbreakSentinelPath) {
@@ -44,6 +52,10 @@ class MethodSwizzlingExerciseVC: UIViewController {
         }
     }
 
+    /// Turns the file manager swizzling on or off.
+    /// - Parameters:
+    ///   - sender: The switch; swizzling is on while it is on.
+    /// - Returns: Nothing.
     @IBAction func evadeJailbreakButtonDidGetTapped(_ sender: UISwitch) {
         swizzleFileManager(sender.isOn)
     }
@@ -63,8 +75,8 @@ class MethodSwizzlingExerciseVC: UIViewController {
 
         if swizzle {
             let thisMethod = class_getInstanceMethod(object_getClass(self), #selector(fileExists(atPath:)))!
-            let imp = method_getImplementation(thisMethod)
-            method_setImplementation(method, imp)
+            let implementation = method_getImplementation(thisMethod)
+            method_setImplementation(method, implementation)
         } else {
             method_setImplementation(method, MethodSwizzlingExerciseVC.originalImp!)
         }
@@ -89,8 +101,8 @@ class MethodSwizzlingExerciseVC: UIViewController {
         
         // Invoke original IMP
         typealias Function = @convention(c) (AnyObject, Selector, String) -> Bool
-        let aFunc:Function = unsafeBitCast(MethodSwizzlingExerciseVC.originalImp!, to: Function.self)
-        let exists = aFunc(FileManager.default, #selector(fileExists(atPath:)), atPath)
+        let originalFunction:Function = unsafeBitCast(MethodSwizzlingExerciseVC.originalImp!, to: Function.self)
+        let exists = originalFunction(FileManager.default, #selector(fileExists(atPath:)), atPath)
         return exists
     }
 }
@@ -131,6 +143,10 @@ class MethodSwizzlingExerciseVC: UIViewController {
 //******************************************************************************
 
 /*
+/// Checks for a jailbreak with a C call that swizzling cannot change, and shows the result.
+/// - Parameters:
+///   - sender: The control that triggered the action.
+/// - Returns: Nothing.
 @IBAction func verifyStatusCorrect(_ sender: Any)
 {
     // Note: To verify this is really working,

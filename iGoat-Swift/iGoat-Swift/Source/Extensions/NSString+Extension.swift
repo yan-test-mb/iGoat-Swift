@@ -1,7 +1,14 @@
+// Copyright (c) 2026 Cass
 import Foundation
 
 extension String {
     
+    /// Encrypts this string with AES-128.
+    /// - Parameters:
+    ///   - key: The encryption key.
+    ///   - iv: The initialization vector.
+    ///   - options: Common Crypto options; PKCS7 padding by default.
+    /// - Returns: The Base64 ciphertext, or `nil` if encryption fails.
     func aesEncrypt(key:String, iv:String, options:Int = kCCOptionPKCS7Padding) -> String? {
         if let keyData = key.data(using: String.Encoding.utf8),
             let data = self.data(using: String.Encoding.utf8),
@@ -38,6 +45,12 @@ extension String {
         return nil
     }
     
+    /// Decrypts this Base64 string with AES-128.
+    /// - Parameters:
+    ///   - key: The decryption key.
+    ///   - iv: The initialization vector.
+    ///   - options: Common Crypto options; PKCS7 padding by default.
+    /// - Returns: The UTF-8 plaintext, or `nil` if decryption fails.
     func aesDecrypt(key:String, iv:String, options:Int = kCCOptionPKCS7Padding) -> String? {
         if let keyData = key.data(using: String.Encoding.utf8),
             let data = NSData(base64Encoded: self, options: .ignoreUnknownCharacters),

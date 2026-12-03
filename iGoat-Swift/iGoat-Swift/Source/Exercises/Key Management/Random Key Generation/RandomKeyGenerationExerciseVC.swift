@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import UIKit
 import SQLite3
 
@@ -9,12 +10,20 @@ class RandomKeyGenerationExerciseVC: UIViewController {
     @IBOutlet weak var credentialStorageSwitch: UISwitch!
     @IBOutlet weak var secretKeyField: UITextField!
     
+    /// Checks the entered credentials and shows the result.
+    /// - Parameters:
+    ///   - sender: The control that triggered the action.
+    /// - Returns: Nothing.
     @IBAction func verifyItemPressed(_ sender: Any) {
         let encryptionKeyStr = UIDevice.current.identifierForVendor?.uuidString
         let message = (encryptionKeyStr == secretKeyField.text) ? "Success!!" : "Try Harder!!"
         UIAlertController.showAlertWith(title: "iGoat", message: message)
     }
     
+    /// Stores the entered credentials in the encrypted database.
+    /// - Parameters:
+    ///   - sender: The control that triggered the action.
+    /// - Returns: Nothing.
     @IBAction func submit(_ sender: Any) {
         let username = usernameField.text
         let password = passwordField.text
@@ -25,6 +34,11 @@ class RandomKeyGenerationExerciseVC: UIViewController {
         passwordField.text = ""
     }
     
+    /// Saves credentials to a SQLite database keyed with the device identifier.
+    /// - Parameters:
+    ///   - username: The username.
+    ///   - password: The password.
+    /// - Returns: Nothing.
     func storeCredentials(forUsername username: String?, withPassword password: String?) {
         // Write the credentials to a SQLite database.
         var credentialsDB: OpaquePointer?
@@ -32,11 +46,11 @@ class RandomKeyGenerationExerciseVC: UIViewController {
         if sqlite3_open(path, &credentialsDB) == SQLITE_OK {
             var compiledStmt: OpaquePointer?
             let deviceID = UIDevice.current.identifierForVendor?.uuidString
-            if let aVendor = UIDevice.current.identifierForVendor {
-                print("encryption key is \(aVendor)")
+            if let vendorIdentifier = UIDevice.current.identifierForVendor {
+                print("encryption key is \(vendorIdentifier)")
             }
-            let encrptStmt = "PRAGMA key = '\(deviceID ?? "")'"
-            sqlite3_exec(credentialsDB, encrptStmt, nil, nil, nil)
+            let encryptionStatement = "PRAGMA key = '\(deviceID ?? "")'"
+            sqlite3_exec(credentialsDB, encryptionStatement, nil, nil, nil)
             // Create the table if it doesn't exist.
             let createStmt = "CREATE TABLE IF NOT EXISTS creds (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, password TEXT);"
             

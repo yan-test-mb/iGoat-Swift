@@ -1,3 +1,4 @@
+<?php /* Copyright (c) 2026 Cass */ ?>
 <?php   
 
 echo "<h1> Checkout </h1>";
@@ -10,8 +11,8 @@ $newmsg = urldecode($_POST['msg']);
 
 if($checksum === hash("sha256", $secret . $newmsg))
 {
-	$a = explode("|" , $newmsg);
-        $price = end($a);
+	$messageParts = explode("|" , $newmsg);
+        $price = end($messageParts);
         echo $msg;
       
         if(is_numeric($price))

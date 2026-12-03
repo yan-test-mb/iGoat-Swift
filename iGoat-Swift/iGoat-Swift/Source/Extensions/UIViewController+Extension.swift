@@ -1,10 +1,18 @@
+// Copyright (c) 2026 Cass
 import UIKit
 
 extension UIViewController {
-    class func loadFromNib<T: UIViewController>() -> T {
-        return T(nibName: String(describing: self), bundle: nil)
+    /// Creates a view controller from the nib named after this class.
+    /// - Parameters: None.
+    /// - Returns: The new view controller.
+    class func loadFromNib<ViewControllerType: UIViewController>() -> ViewControllerType {
+        return ViewControllerType(nibName: String(describing: self), bundle: nil)
     }
     
+    /// Finds the view controller currently on top, following navigation, tab bar and presented controllers.
+    /// - Parameters:
+    ///   - viewController: Where to start; the key window’s root view controller by default.
+    /// - Returns: The top visible view controller.
     class func topVisibleViewController(of viewController: UIViewController? = nil) -> UIViewController {
         var viewController = viewController
         if viewController == nil {

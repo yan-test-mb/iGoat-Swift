@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 #ifndef iGoat_Objc_Bridging_Header_h
 #define iGoat_Objc_Bridging_Header_h

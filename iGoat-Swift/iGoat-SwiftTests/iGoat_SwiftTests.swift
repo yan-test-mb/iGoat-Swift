@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //
 //  iGoat_SwiftTests.swift
 //  iGoat-SwiftTests
@@ -11,21 +12,33 @@ import XCTest
 
 class iGoat_SwiftTests: XCTestCase {
     
+    /// Runs before each test.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func setUp() {
         super.setUp()
         // Put setup code here. This method is called before the invocation of each test method in the class.
     }
     
+    /// Runs after each test.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func tearDown() {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
         super.tearDown()
     }
     
+    /// Placeholder functional test.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func testExample() {
         // This is an example of a functional test case.
         // Use XCTAssert and related functions to verify your tests produce the correct results.
     }
     
+    /// Placeholder performance test.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func testPerformanceExample() {
         // This is an example of a performance test case.
         self.measure {

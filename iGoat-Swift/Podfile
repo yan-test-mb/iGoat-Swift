@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Cass
 platform :ios, '13.0'
 
 target 'iGoat-Swift' do

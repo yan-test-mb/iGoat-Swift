@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 
 import UIKit
@@ -11,11 +12,17 @@ class ExerciseIntroductionVC: HTMLViewController {
         }
     }
         
+    /// Adds the navigation bar buttons once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         configureNavigationBar()
     }
     
+    /// Adds the "Start" button to the navigation bar.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func configureNavigationBar() {
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Start",
                                                             style: .plain, target: self,
@@ -27,6 +34,9 @@ class ExerciseIntroductionVC: HTMLViewController {
 }
 
 extension ExerciseIntroductionVC {
+    /// Pushes the demo screen for the current exercise.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @objc func startExerciseItemTapped() {
         guard let demoVC = storyboard?.instantiateViewController(type: ExerciseDemoVC.self) else { return }
         demoVC.exercise = exercise

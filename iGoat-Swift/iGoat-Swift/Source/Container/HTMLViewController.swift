@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 //TODO: Make a generic HTML handler
 import UIKit
 
@@ -20,11 +21,18 @@ class HTMLViewController: UIViewController {
 }
 
 extension HTMLViewController {
+    /// Loads an HTML string into the web view, resolving relative links against the app bundle.
+    /// - Parameters:
+    ///   - content: The HTML to display.
+    /// - Returns: Nothing.
     func loadWebView(from content:String) {
         let baseURL = URL(fileURLWithPath: Bundle.main.resourcePath!, isDirectory: true)
         webView.loadHTMLString(content, baseURL: baseURL)
     }
     
+    /// Dismisses this screen.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func backItemPressed() {
         dismiss(animated: true, completion: nil)
     }

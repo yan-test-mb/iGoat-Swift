@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 import Foundation
 import SQLite3
@@ -9,6 +10,10 @@ class KeychainDumper {
     var passwordInGenp = ""
     let allKeychainData = NSMutableDictionary()
 
+    /// Creates a dumper for a simulator keychain database.
+    /// - Parameters:
+    ///   - simulatorPath: The path to the keychain database file.
+    /// - Returns: A new dumper.
     init(simulatorPath: String) {
         arguments = NSMutableArray()
         arguments.add(kSecClassGenericPassword)
@@ -20,6 +25,10 @@ class KeychainDumper {
         keychainPath = simulatorPath
     }
  
+    /// Reads every keychain item of one class.
+    /// - Parameters:
+    ///   - kSecClassType: The keychain item class, such as `kSecClassGenericPassword`.
+    /// - Returns: The items found, or `nil` if the query fails.
     func getKeychainObjects(forSecClass kSecClassType: CFTypeRef?) -> [Any]? {
         var genericQuery = [AnyHashable: Any]()
         genericQuery[kSecClass] = kSecClassType

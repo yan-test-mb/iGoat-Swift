@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Cass
 FROM ruby:2.3
 
 RUN mkdir -p /usr/src/app

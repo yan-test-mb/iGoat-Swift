@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 
 import UIKit
@@ -7,6 +8,9 @@ class ExerciseDemoVC: UIViewController {
 
     var exercise: Exercise?
 
+    /// Embeds the exercise view controller once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         configureDemoVC()
@@ -14,13 +18,16 @@ class ExerciseDemoVC: UIViewController {
 }
 
 extension ExerciseDemoVC {
+    /// Instantiates the current exercise's view controller and pins it to `containerView`.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func configureDemoVC() {
         guard
             let exercise = exercise,
-            let ViewController = NSClassFromString("iGoat_Swift." + exercise.viewControllerIdentifier) as? UIViewController.Type
+            let viewControllerType = NSClassFromString("iGoat_Swift." + exercise.viewControllerIdentifier) as? UIViewController.Type
         else { return }
         self.title = exercise.name
-        let viewController = ViewController.init(nibName: exercise.viewControllerIdentifier, bundle: nil)
+        let viewController = viewControllerType.init(nibName: exercise.viewControllerIdentifier, bundle: nil)
         let view = viewController.view
         view?.translatesAutoresizingMaskIntoConstraints = false
         addChild(viewController)
@@ -34,6 +41,9 @@ extension ExerciseDemoVC {
                                        views: ["childView": viewController.view]).forEach { $0.isActive = true }
     }
     
+    /// Pushes an HTML screen showing the current exercise's solution.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func solutionItemPressed() {
         let htmlVC = HTMLViewController(nibName: "HTMLViewController", bundle: nil)
         _ = htmlVC.view
@@ -42,6 +52,9 @@ extension ExerciseDemoVC {
         navigationController?.pushViewController(htmlVC, animated: true)
     }
     
+    /// Pushes the hints screen for the current exercise.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func hintItemPressed() {
         guard let hintVC = storyboard?.instantiateViewController(type: HintVC.self) else { return }
         navigationController?.pushViewController(hintVC, animated: true)

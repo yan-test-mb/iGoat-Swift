@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 
 import UIKit
 
@@ -10,18 +11,27 @@ class PlistStorageExerciseViewController: UIViewController {
     let plistPath = NSHomeDirectory() + "/Documents/Credentials.plist"
     let bundlePath = Bundle.main.resourcePath!.appending("/Credentials.plist")
     
+    /// Stores the sample credentials in a plist once the view has loaded.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "Plist Storage";
         storeInPlist()
     }
 
+    /// Writes the sample credentials to a plist in the documents directory.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     func storeInPlist() {
         do {
             try FileManager.default.copyItem(atPath: bundlePath, toPath: plistPath)
         } catch {}
     }
     
+    /// Checks the entered credentials against the plist and shows the result.
+    /// - Parameters: None.
+    /// - Returns: Nothing.
     @IBAction func login(){
         
         if self.txt_user.text!.isEmpty || self.txt_pwd.text!.isEmpty {
